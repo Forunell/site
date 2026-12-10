@@ -1,6 +1,4 @@
-// Single source for cards and cases. Review date: 2026-11-08.
-// verified = code and existing screenshots reviewed, NOT a fresh full product test.
-// TODO: add demoUrl/githubUrl only after checking actual public URLs. No localhost URLs.
+// Project data for the catalog and case pages. Gallery keys match files in assets/.
 window.PROJECTS = [
   {
     slug: 'formastore', title: 'FormaStore', order: 1, category: 'web', kind: 'Електронна комерція',
@@ -9,18 +7,17 @@ window.PROJECTS = [
     problem: 'Як допомогти покупцеві знайти потрібну річ, порівняти варіанти й оформити замовлення без зайвих кроків?',
     audience: 'Для невеликих брендів із предметним каталогом. Тут — власний навчальний магазин із вигаданими товарами.',
     features: ['Каталог 24 товарів, пошук і комбіновані фільтри', 'Обране, варіанти товару та кошик зі збереженням', 'Обмеження кількості за демонстраційним залишком', 'Оформлення без списань і локальна квитанція'],
-    stack: ['React', 'TypeScript', 'Vite'], status: 'local', verified: true,
-    thumbnail: 'assets/formastore-home-720.webp',
+    stack: ['React', 'TypeScript', 'Vite'], status: 'local', featured: true,
     gallery: [
-      { key: 'formastore-home', caption: 'Головна та добірка товарів', alt: 'FormaStore: головна сторінка магазину аксесуарів', width: 1440, height: 2430 },
-      { key: 'formastore-catalog', caption: 'Каталог і фільтри', alt: 'FormaStore: каталог із фільтрами товарів', width: 1440, height: 3675 },
-      { key: 'formastore-checkout', caption: 'Демонстраційне оформлення', alt: 'FormaStore: оформлення замовлення без реальної оплати', width: 1440, height: 1217 }
+      { key: 'formastore-home', caption: 'Головна та добірка товарів', alt: 'FormaStore: головна сторінка магазину аксесуарів', width: 1440, height: 2413 },
+      { key: 'formastore-catalog', caption: 'Каталог і фільтри', alt: 'FormaStore: каталог із фільтрами товарів', width: 1440, height: 3628 },
+      { key: 'formastore-checkout', caption: 'Демонстраційне оформлення', alt: 'FormaStore: оформлення замовлення без реальної оплати', width: 1440, height: 1189 }
     ],
     approach: 'Тепла редакційна композиція допомагає спочатку побачити товар. Логіка фільтрів, залишків і кошика відділена від інтерфейсу; помилки введення пояснюються біля полів.',
     walkthrough: ['У каталозі знайдіть FORMA-ARC і спробуйте фільтри.', 'Відкрийте товар, оберіть колір, додайте в обране та кошик.', 'Змініть кількість і перезавантажте сторінку: кошик має зберегтися.', 'Оформіть демонстраційне замовлення з вигаданими даними й перегляньте квитанцію.'],
     limitations: 'Без справжніх замовлень, платежів, доставки та облікових записів. Кошик живе в цьому браузері; квитанція — у пам’яті до оновлення. Товари й залишки вигадані. Предметна hero-ілюстрація створена ШІ та позначена в застосунку.',
-    evidence: ['FORMASTORE/src/domain.ts', 'FORMASTORE/src/App.tsx', 'FORMASTORE/package.json', 'FORMASTORE/docs/screenshots/warm-editorial/'],
-    demoUrl: '', githubUrl: '', localFolder: 'FORMASTORE'
+    evidence: ['src/domain.ts', 'src/App.tsx', 'package.json', 'docs/screenshots/warm-editorial/'],
+    githubUrl: 'https://github.com/Forunell/Formastore'
   },
   {
     slug: 'dataforge', title: 'DataForge', order: 5, category: 'automation', kind: 'Дані та автоматизація',
@@ -29,18 +26,17 @@ window.PROJECTS = [
     problem: 'Як знайти зміни цін, дублікати й помилки між двома прайсами та зрозуміти, що саме потрапить в експорт?',
     audience: 'Для роботи з товарними таблицями й каталогами. Самостійний локальний інструмент, а не клієнтське замовлення.',
     features: ['Імпорт CSV/XLSX та явне зіставлення колонок', 'Порівняння за SKU або SKU + варіант', 'Звіт про помилки й оборотні виправлення', 'Експорт CSV та багатолистового XLSX'],
-    stack: ['Python', 'FastAPI', 'openpyxl'], status: 'local', verified: true,
-    thumbnail: 'assets/dataforge-review-720.webp',
+    stack: ['Python', 'FastAPI', 'openpyxl'], status: 'local', featured: true,
     gallery: [
-      { key: 'dataforge-review', caption: 'Порівняння та перевірка якості', alt: 'DataForge: результати порівняння прайсів і помилки рядків', width: 1440, height: 4396 },
+      { key: 'dataforge-review', caption: 'Порівняння та перевірка якості', alt: 'DataForge: результати порівняння прайсів і помилки рядків', width: 1440, height: 4408 },
       { key: 'dataforge-upload', caption: 'Завантаження двох джерел', alt: 'DataForge: завантаження двох прайсів CSV або XLSX', width: 1440, height: 1463 },
-      { key: 'dataforge-export', caption: 'Перевірка результату перед експортом', alt: 'DataForge: підготовка файлів результату до завантаження', width: 1440, height: 1591 }
+      { key: 'dataforge-export', caption: 'Перевірка результату перед експортом', alt: 'DataForge: підготовка файлів результату до завантаження', width: 1440, height: 1651 }
     ],
     approach: 'Процес розділений на чотири явні кроки: джерела, правила, перевірка, експорт. Python виконує обробку, FastAPI й Jinja2 показують результати. Вихідні дані відокремлені від робочих копій; кожна зміна має пояснення.',
     walkthrough: ['Відкрийте синтетичний демонабір або завантажте два тестові прайси.', 'Зіставте SKU, назву та ціну, підтвердьте правила порівняння.', 'Перегляньте змінені товари, дублікати й конфлікти; спробуйте оборотне виправлення.', 'Перевірте попередній перегляд і завантажте CSV/XLSX.'],
     limitations: 'Локальний сервер без багатокористувацького доступу. До 2 МБ, 2000 записів і 64 колонок на файл. Один вибраний лист XLSX; XLS/XLSM не підтримуються. Сесії зберігаються в пам’яті процесу й зникають після його завершення.',
-    evidence: ['DATAFORGE/dataforge/core.py', 'DATAFORGE/dataforge/editing.py', 'DATAFORGE/dataforge/app.py', 'DATAFORGE/requirements.txt'],
-    demoUrl: '', githubUrl: '', localFolder: 'DATAFORGE'
+    evidence: ['dataforge/core.py', 'dataforge/editing.py', 'dataforge/app.py', 'requirements.txt'],
+    githubUrl: 'https://github.com/Forunell/Dataforge'
   },
   {
     slug: 'dealpilot', title: 'DealPilot', order: 2, category: 'web', kind: 'CRM та робочі процеси',
@@ -49,17 +45,16 @@ window.PROJECTS = [
     problem: 'Як зібрати контакти, домовленості й завдання в одному місці та бачити реальний стан роботи?',
     audience: 'Для невеликої студії або самостійного фахівця. Навчальний кейс із синтетичними демоданими.',
     features: ['Створення й редагування контактів, угод та завдань', 'Канбан із шістьма стадіями та табличний вигляд', 'Показники з фільтрами валюти й періоду', 'JSON-копії з валідацією та CSV-експорт'],
-    stack: ['React', 'TypeScript', 'Zod'], status: 'local', verified: true,
-    thumbnail: 'assets/dealpilot-overview-720.webp',
+    stack: ['React', 'TypeScript', 'Zod'], status: 'local',
     gallery: [
-      { key: 'dealpilot-overview', caption: 'Огляд робочого простору', alt: 'DealPilot: огляд угод, задач та показників на демонстраційних даних', width: 1440, height: 1280 },
-      { key: 'dealpilot-kanban', caption: 'Канбан і стадії угод', alt: 'DealPilot: канбан-дошка з угодами за стадіями', width: 1440, height: 1381 }
+      { key: 'dealpilot-overview', caption: 'Огляд робочого простору', alt: 'DealPilot: огляд угод, задач та показників на демонстраційних даних', width: 1440, height: 1272 },
+      { key: 'dealpilot-kanban', caption: 'Канбан і стадії угод', alt: 'DealPilot: канбан-дошка з угодами за стадіями', width: 1440, height: 1373 }
     ],
     approach: 'Одна модель даних живить огляд, таблиці й канбан. Zod перевіряє записи та зв’язки, а шар збереження обробляє пошкоджені дані й конфлікти вкладок. Показники відокремлюють прогноз від виграних угод.',
     walkthrough: ['Завантажте позначені демодані або створіть власний тестовий контакт.', 'Додайте угоду, змініть стадію селектором чи перетягуванням.', 'Створіть завдання та перевірте показники в одній валюті.', 'Збережіть JSON-копію, оновіть сторінку й перевірте збереження.'],
     limitations: 'Дані лише в localStorage поточного браузера. Немає сервера, авторизації чи спільного редагування. Валюти не конвертуються, прогноз не є отриманою оплатою. CSV-імпорт не реалізований.',
-    evidence: ['DEALPILOT/src/domain.ts', 'DEALPILOT/src/App.tsx', 'DEALPILOT/src/Dashboard.tsx', 'DEALPILOT/package.json'],
-    demoUrl: '', githubUrl: '', localFolder: 'DEALPILOT'
+    evidence: ['src/domain.ts', 'src/App.tsx', 'src/Dashboard.tsx', 'package.json'],
+    githubUrl: 'https://github.com/Forunell/Dealpilot'
   },
   {
     slug: 'booknest', title: 'BookNest', order: 3, category: 'web', kind: 'Онлайн-запис',
@@ -68,18 +63,17 @@ window.PROJECTS = [
     problem: 'Як записатися на послугу й перенести візит, не загубившись у розкладі та правилах оплати?',
     audience: 'Для сервісного бізнесу із записом за часом. Власний демонстраційний продукт для вигаданої студії.',
     features: ['Послуга → майстер → дата й час → підтвердження', 'Слоти з урахуванням тривалості, перерв і буфера', 'Перенесення та скасування запису', 'Симуляція оплати й відкрита демопанель'],
-    stack: ['React', 'TypeScript', 'Zod'], status: 'local', verified: true,
-    thumbnail: 'assets/booknest-services-720.webp',
+    stack: ['React', 'TypeScript', 'Zod'], status: 'local',
     gallery: [
-      { key: 'booknest-services', caption: 'Вибір послуги', alt: 'BookNest: послуги вигаданої барбер-студії', width: 1440, height: 1679 },
-      { key: 'booknest-time', caption: 'Дата й доступні слоти', alt: 'BookNest: календар і вибір доступного часу', width: 1440, height: 1487 },
-      { key: 'booknest-payment', caption: 'Оплата як симуляція', alt: 'BookNest: вибір демонстраційної оплати без списання коштів', width: 1440, height: 1600 }
+      { key: 'booknest-services', caption: 'Вибір послуги', alt: 'BookNest: послуги вигаданої барбер-студії', width: 1440, height: 1664 },
+      { key: 'booknest-time', caption: 'Дата й доступні слоти', alt: 'BookNest: календар і вибір доступного часу', width: 1440, height: 1476 },
+      { key: 'booknest-payment', caption: 'Оплата як симуляція', alt: 'BookNest: вибір демонстраційної оплати без списання коштів', width: 1440, height: 1483 }
     ],
     approach: 'Покроковий інтерфейс залишає підсумок візиту поруч. Правила доступності винесені в окрему модель; перед збереженням слот перевіряється повторно. Симуляція платежу явно відділена від реальної оплати.',
     walkthrough: ['Оберіть послугу, майстра й майбутній робочий день.', 'Виберіть вільний час і введіть вигаданий контакт на example.com.', 'Спробуйте відхилену та успішну демонстраційну оплату.', 'У «Мої записи» перенесіть візит, оновіть сторінку й скасуйте його.'],
     limitations: 'Без реального платіжного шлюзу, SMS, email чи авторизації. Розклад зберігається локально; захист від подвійного запису діє лише між вкладками одного профілю й адреси. Студія та портрети вигадані, зображення створені ШІ.',
-    evidence: ['BOOKNEST/src/domain.ts', 'BOOKNEST/src/Payment.tsx', 'BOOKNEST/src/storage.ts', 'BOOKNEST/package.json'],
-    demoUrl: '', githubUrl: '', localFolder: 'BOOKNEST'
+    evidence: ['src/domain.ts', 'src/Payment.tsx', 'src/storage.ts', 'package.json'],
+    githubUrl: 'https://github.com/Forunell/Booknest'
   },
   {
     slug: 'flowdesk', title: 'FlowDesk Bot', order: 4, category: 'automation', kind: 'Заявки та діалоги',
@@ -88,17 +82,136 @@ window.PROJECTS = [
     problem: 'Як не загубити звернення, зберегти контекст розмови й відокремити внутрішню нотатку від відповіді клієнтові?',
     audience: 'Для невеликої сервісної команди. Демонстрація локальної роботи адміністратора та оператора.',
     features: ['Демодіалог і покрокове створення заявки', 'Статуси, пріоритети, відповідальні та фільтри', 'Локальні відповіді, внутрішні нотатки й історія', 'SQLite, дві ролі доступу та CSV-експорт'],
-    stack: ['Python', 'FastAPI', 'SQLite'], status: 'local', verified: true,
-    thumbnail: 'assets/flowdesk-admin-720.webp',
+    stack: ['Python', 'FastAPI', 'SQLite'], status: 'local',
     gallery: [
-      { key: 'flowdesk-admin', caption: 'Кабінет оператора', alt: 'FlowDesk: список звернень і робочий кабінет на синтетичних даних', width: 1440, height: 1188 },
-      { key: 'flowdesk-request', caption: 'Картка заявки та діалог', alt: 'FlowDesk: деталі звернення та локальна переписка', width: 1440, height: 1161 },
-      { key: 'flowdesk-demo', caption: 'Демонстраційний діалог клієнта', alt: 'FlowDesk: форма демонстраційного діалогу', width: 1440, height: 1025 }
+      { key: 'flowdesk-admin', caption: 'Кабінет оператора', alt: 'FlowDesk: список звернень і робочий кабінет на синтетичних даних', width: 1440, height: 1210 },
+      { key: 'flowdesk-request', caption: 'Картка заявки та діалог', alt: 'FlowDesk: деталі звернення та локальна переписка', width: 1440, height: 1147 },
+      { key: 'flowdesk-demo', caption: 'Демонстраційний діалог клієнта', alt: 'FlowDesk: форма демонстраційного діалогу', width: 1440, height: 1014 }
     ],
     approach: 'Діалог створення заявки й робочий кабінет мають спільні правила. SQLite зберігає історію, перевірка версії захищає від перезапису змін. Внутрішні нотатки не потрапляють у клієнтський діалог.',
     walkthrough: ['У локальному демодіалозі створіть заявку з вигаданими даними.', 'Увійдіть у налаштований локальний кабінет і знайдіть заявку.', 'Змініть статус, додайте відповідь та окрему внутрішню нотатку.', 'Перевірте історію й CSV; переконайтеся, що клієнт не бачить нотатки.'],
     limitations: 'Потребує локального Python-сервера й налаштованого доступу. Є код окремого Telegram-транспорту, але живе підключення не перевірене. Демо-відповіді не надсилаються в Telegram. Немає вкладень, персональних акаунтів співробітників або публічного хостингу.',
-    evidence: ['FLOWDESK_BOT/flowdesk/workspace.py', 'FLOWDESK_BOT/flowdesk/storage.py', 'FLOWDESK_BOT/flowdesk/telegram_service.py', 'FLOWDESK_BOT/requirements.txt'],
-    demoUrl: '', githubUrl: '', localFolder: 'FLOWDESK_BOT'
+    evidence: ['flowdesk/workspace.py', 'flowdesk/storage.py', 'flowdesk/telegram_service.py', 'requirements.txt'],
+    githubUrl: 'https://github.com/Forunell/FlowDesk-Bot'
+  },
+  {
+    slug: 'excel-data-cleaning', title: 'Excel Data Cleaning', order: 6, category: 'automation', kind: 'Якість даних',
+    tagline: 'Очищення товарного каталогу з журналом змін.',
+    description: 'Пайплайн очищає товарний каталог, прибирає точні дублікати та формує звіт із чергою ручної перевірки.',
+    problem: 'Як підготувати каталог до імпорту й зберегти зв’язок кожного виправлення з оригінальним рядком?',
+    audience: 'Для інтернет-магазинів і команд, які регулярно імпортують або оновлюють прайси.',
+    features: [
+      'Стандартизовані поля каталогу, дати, ціни та ідентифікатори SKU',
+      'Видалення 10 точних дублікатів зі збереженням номерів вихідних рядків',
+      'Журнал виправлень і список записів для ручної перевірки',
+      'Готовий каталог у XLSX і CSV та окрема книга зі звітом про якість'
+    ],
+    stack: ['Python', 'pandas', 'Excel'], status: 'dataset', featured: true,
+    metrics: [
+      { value: '250', label: 'вихідних рядків' },
+      { value: '40,4% → 87,9%', label: 'частка записів без зауважень' },
+      { value: '29', label: 'записів на ручну перевірку' }
+    ],
+    preview: 'excel-cleaning-dashboard',
+    gallery: [
+      { key: 'excel-cleaning-cover', caption: 'Огляд роботи', alt: 'Очищення каталогу Excel: 250 вихідних рядків і 167 виправлених значень', width: 1440, height: 1080 },
+      { key: 'excel-cleaning-comparison', caption: 'Каталог до та після', alt: 'Приклади виправлених даних каталогу до та після обробки', width: 1440, height: 1080 },
+      { key: 'excel-cleaning-dashboard', caption: 'Показники якості', alt: 'Зведення перевірок і показники якості каталогу', width: 1440, height: 1080 },
+      { key: 'excel-cleaning-review', caption: 'Ручна перевірка', alt: 'Приклади значень, які потребують ручної перевірки', width: 1440, height: 1080 }
+    ],
+    approach: 'Спочатку створено синтетичну таблицю та реєстр внесених помилок. Скрипт перевіряє кожен рядок за явними правилами, записує зміни й зберігає вихідні дані. Спірні значення залишаються в каталозі з позначкою Review.',
+    walkthrough: [
+      'Відкрийте Data Quality Report і порівняйте показники на аркуші Dashboard.',
+      'На аркуші Review Required знайдіть записи, що потребують рішення людини.',
+      'У готовому каталозі відфільтруйте QA Status = Ready для вибірки перевірених записів.'
+    ],
+    limitations: 'Каталог і помилки згенеровані для демонстрації. Порожні ціни й залишки збережені порожніми. Суми залишено у вихідних валютах.',
+    materials: [
+      { label: 'Звіт про якість', file: 'Data_Quality_Report.xlsx' },
+      { label: 'Очищений каталог', file: 'Cleaned_Product_Data.xlsx' },
+      { label: 'Очищений каталог', file: 'Cleaned_Product_Data.csv' },
+      { label: 'Короткий звіт', file: 'Data_Cleaning_Summary.pdf' }
+    ],
+    evidence: ['cleaning_pipeline.py', 'Injection_Manifest.json', 'QA_REPORT.md'],
+    githubUrl: 'https://github.com/Forunell/excel-data-cleaning'
+  },
+  {
+    slug: 'b2b-supplier-research', title: 'B2B Supplier Research', order: 7, category: 'research', kind: 'Дослідження ринку',
+    tagline: 'Постачальники пакування в Україні та Польщі.',
+    description: 'База 20 постачальників пакування з умовами закупівлі, публічними джерелами та добіркою для пробного замовлення.',
+    problem: 'Як звузити пошук постачальників і порівняти умови для однакових матеріалів, розмірів, друку та тиражів?',
+    audience: 'Для закупівельників і невеликих брендів, яким потрібна база для першого відбору.',
+    features: [
+      'По 10 компаній із кожної країни, з публічними умовами та посиланнями',
+      'Порівняння цін, мінімальних партій і варіантів друку',
+      'Рейтинг за описаними критеріями та п’ять кандидатів для пробної закупівлі',
+      'Реєстр джерел, дата перевірки та пояснення для непідтверджених відомостей'
+    ],
+    stack: ['Excel', 'CSV', 'Desk research'], status: 'research',
+    metrics: [
+      { value: '20', label: 'компаній' },
+      { value: '2', label: 'країни' },
+      { value: '5', label: 'кандидатів у добірці' }
+    ],
+    preview: 'supplier-research-comparison',
+    gallery: [
+      { key: 'supplier-research-cover', caption: 'Огляд дослідження', alt: 'Дослідження постачальників пакування в Україні та Польщі', width: 1440, height: 1080 },
+      { key: 'supplier-research-dashboard', caption: 'Дані для закупівлі', alt: 'Зведення бази постачальників за країнами та доступністю умов', width: 1440, height: 1080 },
+      { key: 'supplier-research-comparison', caption: 'Порівняння постачальників', alt: 'Фрагмент таблиці з умовами, цінами та мінімальними партіями', width: 1440, height: 1080 }
+    ],
+    approach: 'Умови зібрано з публічних сторінок і прив’язано до джерел. Рейтинг спирається на задокументовані критерії. За однакової оцінки пріоритет має менша задокументована партія, потім менший ID.',
+    walkthrough: [
+      'Почніть з Dashboard і Shortlist у книзі Excel.',
+      'На аркуші Comparison зіставте умови для потрібного пакування й тиражу.',
+      'На аркуші Sources відкрийте джерело потрібної умови за ID постачальника.'
+    ],
+    limitations: 'Зріз публічних пропозицій на 8 грудня 2026 року. Ціни подано у валютах джерел і за різні одиниці продажу. Актуальність сертифікатів незалежно не підтверджувалася, переговори не проводилися.',
+    materials: [
+      { label: 'База постачальників', file: 'Supplier_Research.xlsx' },
+      { label: 'Експорт бази', file: 'Supplier_Research.csv' },
+      { label: 'Звіт із висновками', file: 'Research_Summary.pdf' }
+    ],
+    evidence: ['research/evidence.json', 'research/link_checks.csv', 'research/QA_REPORT.md'],
+    githubUrl: 'https://github.com/Forunell/b2b-supplier-research'
+  },
+  {
+    slug: 'telegram-advertising-research', title: 'Telegram Advertising Research', order: 8, category: 'research', kind: 'Медіапланування',
+    tagline: 'Telegram-майданчики для реклами ПЗ малому бізнесу.',
+    description: 'Дослідження 20 україномовних каналів із порівнянням тарифів, прогнозного CPM та бюджету розміщень.',
+    problem: 'Як зіставити ціни на рекламу, якщо канали пропонують різні формати, а кількість підписників мало говорить про перегляди?',
+    audience: 'Для команди, яка просуває цифрові інструменти серед підприємців і малого бізнесу в Україні.',
+    features: [
+      'Реєстр каналів із тематикою, вибірками публікацій і посиланнями на джерела',
+      '14 тарифів, придатних для розрахунку прогнозного CPM',
+      'П’ять пріоритетних майданчиків з ідеями інтеграцій',
+      'Медіаплан Excel зі сценаріями бюджету, кількості публікацій і переглядів'
+    ],
+    stack: ['Excel', 'CPM', 'Desk research'], status: 'research', featured: true,
+    metrics: [
+      { value: '20', label: 'досліджених каналів' },
+      { value: '14', label: 'тарифів для розрахунків' },
+      { value: '5 900 грн', label: 'бюджет сценарію на три розміщення' }
+    ],
+    preview: 'telegram-research-plan',
+    gallery: [
+      { key: 'telegram-research-cover', caption: 'Огляд медіаплану', alt: 'Telegram Advertising Research: канали, тарифи й добірка майданчиків', width: 1440, height: 1080 },
+      { key: 'telegram-research-channels', caption: 'Порівняння каналів', alt: 'Порівняння тематик, форматів і показників Telegram-каналів', width: 1440, height: 1080 },
+      { key: 'telegram-research-cpm', caption: 'Прогнозний CPM', alt: 'Порівняння вартості тисячі прогнозних переглядів', width: 1440, height: 1080 },
+      { key: 'telegram-research-plan', caption: 'Сценарій на 48 годин', alt: 'Медіаплан на три розміщення в однаковому 48-годинному форматі', width: 1440, height: 1080 }
+    ],
+    approach: 'Тарифи зіставлено за форматом і періодом вимірювання. Стартовий 48-годинний сценарій дає прогноз у 5 308 сумарних переглядів. Формули в книзі перераховують витрати, залишок бюджету й середньозважений CPM.',
+    walkthrough: [
+      'Перевірте формати й тарифи на аркуші Price Comparison.',
+      'У CPM Analysis звірте розрахунок із джерелом прогнозу та періодом переглядів.',
+      'У Media Plan змініть бюджет або кількість публікацій та перегляньте оновлений підсумок.'
+    ],
+    limitations: 'Зріз на 8 грудня 2026 року. Прогноз описує сумарні перегляди, аудиторії каналів можуть перетинатися. Розміщення не замовлялися, фактичні витрати становили 0 грн.',
+    materials: [
+      { label: 'Медіаплан', file: 'Telegram_Advertising_Research.xlsx' },
+      { label: 'Реєстр каналів', file: 'Telegram_Channels.csv' },
+      { label: 'Короткий звіт', file: 'Media_Plan_Summary.pdf' }
+    ],
+    evidence: ['QA_REPORT.md', 'Аркуші Sources та Methodology у книзі Excel'],
+    githubUrl: 'https://github.com/Forunell/telegram-advertising-research'
   }
 ];

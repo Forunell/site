@@ -1,29 +1,32 @@
-﻿/* Before CSS: resolve theme before the first paint. Storage is optional. */
+/* Resolve the preference before the stylesheet paints the page. */
 (() => {
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
-  let preference = 'light';
-  try { preference = localStorage.getItem('portfolio-theme') || 'light'; } catch {}
-  if (!['dark', 'light', 'system'].includes(preference)) preference = 'light';
-  function apply(value) {
-    preference = value;
-    const resolved = value === 'system' ? (media.matches ? 'dark' : 'light') : value;
-    document.documentElement.dataset.theme = resolved;
-    document.documentElement.dataset.themePreference = value;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = resolved === 'dark' ? '#191420' : '#fcf8f6';
-  }
-  window.setPortfolioTheme = value => {
-    if (!['dark', 'light', 'system'].includes(value)) return;
-    apply(value);
-    try { localStorage.setItem('portfolio-theme', value); } catch {}
-  };
-  media.addEventListener('change', () => { if (preference === 'system') apply('system'); });
-  window.addEventListener('storage', event => {
-    if (event.key === 'portfolio-theme') {
-      apply(['dark', 'light', 'system'].includes(event.newValue) ? event.newValue : 'light');
-      document.querySelectorAll('[data-theme-select]').forEach(select => { select.value = preference; });
-    }
-  });
-  apply(preference);
-})();
+  const key = 'portfolio-theme';
+  const valid = value => ['system', 'dark', 'light'].includes(value);
 
+  function apply(preference) {
+    const theme = preference === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themePreference = preference;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'dark' ? '#171717' : '#d9e7e8';
+  }
+
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  apply(valid(saved) ? saved : 'system');
+
+  window.setPortfolioTheme = value => {
+    if (!valid(value)) return;
+    apply(value);
+    try { localStorage.setItem(key, value); } catch {}
+  };
+
+  window.addEventListener('storage', event => {
+    if (event.key !== key) return;
+    const preference = valid(event.newValue) ? event.newValue : 'system';
+    apply(preference);
+    document.querySelectorAll('[data-theme-select]').forEach(select => {
+      select.value = preference;
+    });
+  });
+})();

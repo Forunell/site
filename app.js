@@ -7,12 +7,17 @@
   const link = input => {
     try { const u = new URL(input); return u.protocol === 'https:' && !u.username && !u.password ? u.href : null; } catch { return null; }
   };
-  const asset = input => typeof input === 'string' && /^assets\/[a-z0-9_./-]+\.(webp|png|jpg|svg)$/i.test(input) && !input.includes('..') ? input : '';
   const url = project => `case.html?project=${encodeURIComponent(project.slug)}`;
   const tags = values => `<div class="tags">${values.map(value => `<span>${esc(value)}</span>`).join('')}</div>`;
-  const labels = { local: 'Локальна демонстрація', demo: 'Демоверсія', development: 'У розробці', public: 'Публічна версія', planned: 'Концепція' };
+  const labels = { local: 'Локальне демо', dataset: 'Демонстраційні дані', research: 'Аналіз публічних даних' };
   const status = p => labels[p.status] || 'Статус уточнюється';
-  const image = (g, options = '') => `<img src="assets/${esc(g.key)}-1440.webp" srcset="assets/${esc(g.key)}-720.webp 720w, assets/${esc(g.key)}-1440.webp 1440w" sizes="${options || '(max-width: 600px) 88vw, (max-width: 850px) 80vw, 58vw'}" width="${Number(g.width)}" height="${Number(g.height)}" alt="${esc(g.alt)}" loading="lazy" decoding="async"><span class="image-fallback" hidden>Знімок недоступний. Опис і можливості — нижче.</span>`;
+  const avatarUrl = p => `assets/avatars/${encodeURIComponent(p.slug)}.webp`;
+  const avatar = (p, loading = 'lazy') => `<img class="avatar-image" src="${avatarUrl(p)}"
+    width="437" height="437" alt="" loading="${loading}" decoding="async">`;
+  const image = (g, sizes, loading = 'lazy') => `
+    <img src="assets/${esc(g.key)}-1440.webp" srcset="assets/${esc(g.key)}-720.webp 720w, assets/${esc(g.key)}-1440.webp 1440w"
+      sizes="${sizes}" width="${Number(g.width)}" height="${Number(g.height)}" alt="${esc(g.alt)}" loading="${loading}" decoding="async">
+    <span class="image-fallback" hidden>Зображення недоступне.</span>`;
   document.querySelectorAll('[data-display-name]').forEach(el => { el.textContent = name; });
   document.querySelectorAll('[data-location]').forEach(el => { el.textContent = profile.location || 'Україна · дистанційно'; });
   document.querySelectorAll('[data-initial]').forEach(el => { el.textContent = name[0].toUpperCase(); });
@@ -37,28 +42,60 @@
   }
 
   function actions(p) {
-    return [['Відкрити демо', p.demoUrl], ['Код на GitHub', p.githubUrl]].map(([label, value]) => {
+    return [['Відкрити демо', p.demoUrl], ['Репозиторій GitHub', p.githubUrl]].map(([label, value]) => {
       const safe = link(value);
-      return safe ? `<a class="button secondary" href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${label} ↗<span class="sr-only"> (у новій вкладці)</span></a>` : '';
+      return safe ? `<a class="button secondary" href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${label} →<span class="sr-only"> (у новій вкладці)</span></a>` : '';
     }).join('');
+  }
+
+  const showcase = document.getElementById('project-showcase');
+  if (showcase) {
+    showcase.innerHTML = projects.filter(p => p.featured).map(p => `
+      <a class="showcase-card" data-project="${esc(p.slug)}" href="${url(p)}">
+        ${avatar(p, 'eager')}
+        <span class="showcase-label"><strong>${esc(p.title)}</strong><small>${esc(p.kind)}</small></span>
+        <span class="showcase-arrow" aria-hidden="true">→</span>
+      </a>`).join('');
   }
 
   const grid = document.getElementById('projects-grid');
   if (grid) {
     grid.innerHTML = projects.map((p, index) => {
-      const g = p.gallery?.[0];
-      const thumb = asset(p.thumbnail);
-      return `<article class="project-card" data-category="${esc(p.category)}" data-project="${esc(p.slug)}"><a class="project-cover image-frame" href="${url(p)}" aria-label="Кейс ${esc(p.title)}">${thumb ? `<img src="${esc(thumb)}" ${g ? `srcset="${esc(thumb)} 720w, assets/${esc(g.key)}-1440.webp 1440w"` : ''} sizes="(max-width: 600px) 90vw, 48vw" width="${g?.width || 1440}" height="${g?.height || 1000}" alt="${esc(g?.alt || p.title)}" loading="eager" decoding="async">` : ''}<span class="image-fallback" ${thumb ? 'hidden' : ''}>Скриншот ще не додано. Відкрити кейс →</span></a><div class="project-copy"><div class="project-meta"><span>${String(index + 1).padStart(2, '0')} / ${esc(p.kind)}</span><span class="project-status">${p.status === 'local' ? 'Локальне демо' : esc(status(p))}</span></div><h3><a href="${url(p)}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p><details class="project-feature-details"><summary>Можливості <span>+</span></summary><ul class="project-features">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></details><div class="project-bottom">${tags(p.stack)}<a class="case-link" href="${url(p)}">Дивитися кейс <span aria-hidden="true">↗</span><span class="sr-only"> ${esc(p.title)}</span></a>${actions(p)}</div></div></article>`;
+      const preview = p.gallery.find(item => item.key === p.preview) || p.gallery[0];
+      return `
+      <article class="project-card" data-category="${esc(p.category)}" data-status="${esc(p.status)}" data-project="${esc(p.slug)}">
+        <div class="project-copy">
+          <div class="project-heading">
+            ${avatar(p)}
+            <div><p class="project-kind">${esc(p.kind)}</p><h3><a href="${url(p)}">${esc(p.title)}</a></h3></div>
+          </div>
+          <a class="project-cover image-frame" href="${url(p)}" aria-label="Кейс ${esc(p.title)}">
+            ${image(preview, '(max-width: 680px) 90vw, 42vw', index < 2 ? 'eager' : 'lazy')}
+          </a>
+          <p>${esc(p.description)}</p>
+          <div class="project-bottom">
+            <span class="project-status">${esc(status(p))}</span>
+            <a class="case-link" href="${url(p)}">Дивитися кейс <span aria-hidden="true">→</span><span class="sr-only"> ${esc(p.title)}</span></a>
+          </div>
+        </div>
+      </article>`;
     }).join('');
+
+    const cards = [...grid.querySelectorAll('.project-card')];
     const buttons = [...document.querySelectorAll('[data-filter]')];
-    buttons.forEach(button => button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
+    function applyFilter(selected) {
+      const filter = selected.dataset.filter;
       let count = 0;
-      grid.querySelectorAll('.project-card').forEach(card => { card.hidden = filter !== 'all' && card.dataset.category !== filter; if (!card.hidden) count++; });
-      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      document.getElementById('filter-status').textContent = `Показано проєктів: ${count} із ${projects.length}.`;
-    }));
-    metadata(`${name} — вебзастосунки та автоматизація`, 'Власні локальні продукти: вебзастосунки, CRM та автоматизація даних. Реальні інтерфейси, прозорі обмеження й зрозумілий процес роботи.', 'assets/og-cover.png');
+      cards.forEach(card => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        if (!card.hidden) count++;
+      });
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+      document.getElementById('filter-status').textContent = `Показано ${count} із ${cards.length}`;
+    }
+    buttons.forEach(button => button.addEventListener('click', () => applyFilter(button)));
+    applyFilter(buttons[0]);
+    metadata(`${name} — вебзастосунки, дані та дослідження`, 'Вебзастосунки, автоматизація таблиць, дослідження постачальників і медіапланування.', 'assets/og-cover.png');
   }
 
   const contacts = document.getElementById('public-contacts');
@@ -67,7 +104,7 @@
   if (contacts) {
     [['Написати на пошту', email ? `mailto:${email}` : null], ['GitHub', link(profile.github)], ['Telegram', link(profile.telegram)]].forEach(([label, href]) => {
       if (!href) return;
-      const a = document.createElement('a'); a.href = href; a.textContent = label + ' ↗';
+      const a = document.createElement('a'); a.href = href; a.textContent = label + ' →';
       if (href.startsWith('mailto:')) { emailAnchor = a; a.setAttribute('aria-label', `Написати на пошту ${email}`); }
       else { a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', `${label} (у новій вкладці)`); }
       contacts.append(a);
@@ -120,15 +157,93 @@
       const meta = document.createElement('meta'); meta.name = 'robots'; meta.content = 'noindex'; document.head.append(meta);
     } else {
       const next = projects[(projects.indexOf(p) + 1) % projects.length];
-      const gallery = p.gallery || [];
-      metadata(`${p.title} — ${p.kind} | ${name}`, p.description, gallery.length ? `assets/${gallery[0].key}-1440.webp` : 'assets/og-cover.png');
-      const demoLinks = actions(p);
-      caseContent.innerHTML = `<a class="back-link" href="index.html#work">← Усі роботи</a><section class="case-hero"><div><p class="eyebrow">${String(p.order).padStart(2, '0')} / ${esc(p.kind)}</p><h1>${esc(p.title)}</h1><p class="case-tagline">${esc(p.tagline)}</p></div><div class="case-summary"><span class="project-status">${esc(status(p))}</span><p>${esc(p.description)}</p>${tags(p.stack)}</div></section><div class="case-actions"><a class="button primary" href="#verification">Як перевірити <span aria-hidden="true">↓</span></a>${demoLinks}<a class="button secondary" href="index.html#contact">Обговорити схожу задачу ↗</a></div>${!link(p.demoUrl) ? '<p class="availability"><strong>Локальна демонстрація.</strong> Публічне онлайн-демо ще не розміщено. Нижче — реальні скриншоти та сценарій перевірки.</p>' : ''}${gallery.length ? `<figure style="margin-top:28px"><button class="case-cover image-frame" type="button" data-gallery="0" aria-label="Збільшити: ${esc(gallery[0].caption)}">${image(gallery[0], '90vw')}<span class="zoom-label">Роздивитися інтерфейс ↗</span></button><figcaption class="case-caption">${esc(p.title)} / ${esc(gallery[0].caption)} · Реальний скриншот локального застосунку</figcaption></figure>` : '<p class="availability" style="margin-top:28px">Скриншоти ще не додано.</p>'}<section class="case-section"><h2>01 / Задача</h2><div><h3>${esc(p.problem)}</h3><p>${esc(p.audience)}</p></div></section><section class="case-section"><h2>02 / Що реалізовано</h2><div><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></section><section class="case-section"><h2>03 / Інтерфейс</h2><div class="case-gallery">${gallery.map((g, i) => `<button class="gallery-item" type="button" data-gallery="${i}" aria-label="Збільшити: ${esc(g.caption)}"><span class="image-frame">${image(g, '(max-width: 850px) 85vw, 35vw')}</span><span class="gallery-label"><span>${String(i+1).padStart(2,'0')} / ${esc(g.caption)}</span><span aria-hidden="true">↗</span></span></button>`).join('')}<p class="case-gallery-note">Натисніть на знімок, щоб відкрити його повністю. Дані на екранах демонстраційні.</p></div></section><section class="case-section"><h2>04 / Підхід</h2><div><p>${esc(p.approach)}</p></div></section><section class="case-section" id="verification"><h2>05 / Як перевірити</h2><div><p style="margin-bottom:24px">Сценарій для запущеної локальної версії застосунку.</p><ol class="walkthrough">${p.walkthrough.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div></section><section class="case-section"><h2>06 / Межі продукту</h2><div><p class="case-limit">${esc(p.limitations)}</p><details class="case-evidence"><summary>На чому ґрунтується опис</summary><p>${p.verified ? 'Опис звірено з вихідним кодом і наявними скриншотами 08.11.2026. Це не повторний повний тест застосунку.' : 'Опис потребує перевірки за вихідним кодом.'}</p><ul>${p.evidence.map(file => `<li>${esc(file)}</li>`).join('')}</ul></details></div></section><nav class="case-next" aria-label="Наступний кейс"><a href="${url(next)}"><span>НАСТУПНИЙ ПРОЄКТ / ${String(next.order).padStart(2, '0')}</span><strong>${esc(next.title)}</strong></a><a href="${url(next)}" aria-label="Наступний кейс: ${esc(next.title)}">↗</a></nav>`;
+      const gallery = p.gallery;
+      const hasMaterials = Boolean(p.materials?.length);
+      const reviewTitle = hasMaterials ? 'Як читати результати' : 'Як перевірити';
+      const galleryNote = p.status === 'research'
+        ? 'Ілюстрації підготовлено за даними дослідження.'
+        : 'Дані на зображеннях демонстраційні.';
+      caseContent.dataset.status = p.status;
+      caseContent.dataset.project = p.slug;
+      const favicon = document.querySelector('link[rel="icon"]');
+      favicon.href = avatarUrl(p);
+      favicon.type = 'image/webp';
+      metadata(`${p.title} — ${p.kind} | ${name}`, p.description, `assets/${gallery[0].key}-1440.webp`);
+      caseContent.innerHTML = `
+        <a class="back-link" href="index.html#work">← Усі роботи</a>
+        <section class="case-hero">
+          <div>
+            <div class="case-identity">
+              ${avatar(p, 'eager')}
+              <div><p class="eyebrow">${esc(p.kind)}</p><h1>${esc(p.title)}</h1></div>
+            </div>
+            <p class="case-tagline">${esc(p.tagline)}</p>
+          </div>
+          <div class="case-summary"><span class="project-status">${esc(status(p))}</span><p>${esc(p.description)}</p>${tags(p.stack)}</div>
+        </section>
+        <div class="case-actions">
+          ${hasMaterials
+            ? '<a class="button primary" href="#materials">Файли проєкту <span aria-hidden="true">↓</span></a>'
+            : '<a class="button primary" href="#verification">Як перевірити <span aria-hidden="true">↓</span></a>'}
+          ${actions(p)}
+          <a class="button secondary" href="index.html#contact">Обговорити схожу задачу →</a>
+        </div>
+        ${p.metrics?.length ? `<dl class="case-metrics" aria-label="Ключові показники">${p.metrics.map(metric =>
+          `<div><dt>${esc(metric.label)}</dt><dd>${esc(metric.value)}</dd></div>`
+        ).join('')}</dl>` : ''}
+        <figure class="case-figure">
+          <button class="case-cover image-frame" type="button" data-gallery="0" aria-label="Збільшити: ${esc(gallery[0].caption)}">
+            ${image(gallery[0], '90vw', 'eager')}<span class="zoom-label">Збільшити →</span>
+          </button>
+          <figcaption class="case-caption">${esc(gallery[0].caption)}</figcaption>
+        </figure>
+        <section class="case-section"><h2>Задача</h2><div><h3>${esc(p.problem)}</h3><p>${esc(p.audience)}</p></div></section>
+        <section class="case-section"><h2>${hasMaterials ? 'Результат' : 'Можливості'}</h2><div><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></section>
+        ${hasMaterials ? `<section class="case-section" id="materials">
+          <h2>Матеріали</h2>
+          <ul class="material-list">${p.materials.map(material => {
+            const extension = material.file.split('.').at(-1).toUpperCase();
+            return `<li><a href="assets/${encodeURIComponent(p.slug)}/${encodeURIComponent(material.file)}" download>
+              <span class="material-format">${esc(extension)}</span>
+              <span>${esc(material.label)}</span>
+              <span class="material-download" aria-hidden="true">↓</span><span class="sr-only"> (завантажити)</span>
+            </a></li>`;
+          }).join('')}</ul>
+        </section>` : ''}
+        <section class="case-section">
+          <h2>${hasMaterials ? 'Ілюстрації' : 'Інтерфейс'}</h2>
+          <div class="case-gallery">
+            ${gallery.map((g, i) => `<button class="gallery-item" type="button" data-gallery="${i}" aria-label="Збільшити: ${esc(g.caption)}">
+              <span class="image-frame">${image(g, '(max-width: 850px) 85vw, 35vw')}</span>
+              <span class="gallery-label"><span>${esc(g.caption)}</span><span aria-hidden="true">→</span></span>
+            </button>`).join('')}
+            <p class="case-gallery-note">${galleryNote}</p>
+          </div>
+        </section>
+        <section class="case-section"><h2>Підхід</h2><p>${esc(p.approach)}</p></section>
+        <section class="case-section" id="verification">
+          <h2>${reviewTitle}</h2>
+          <div>
+            ${hasMaterials ? '' : '<p class="walkthrough-intro">Запустіть локальну версію за інструкцією в репозиторії.</p>'}
+            <ol class="walkthrough">${p.walkthrough.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
+          </div>
+        </section>
+        <section class="case-section">
+          <h2>Обмеження</h2>
+          <div>
+            <p class="case-limit">${esc(p.limitations)}</p>
+            <details class="case-evidence"><summary>Джерела для перевірки</summary><ul>${p.evidence.map(file => `<li>${esc(file)}</li>`).join('')}</ul></details>
+          </div>
+        </section>
+        <nav class="case-next" aria-label="Наступний кейс">
+          <a href="${url(next)}"><span>НАСТУПНИЙ ПРОЄКТ</span><strong>${esc(next.title)}</strong></a>
+          <a href="${url(next)}" aria-label="Наступний кейс: ${esc(next.title)}">→</a>
+        </nav>`;
       const dialog = document.getElementById('gallery-dialog');
       const galleryImage = document.getElementById('gallery-image');
       const title = document.getElementById('gallery-title');
       const scrollArea = dialog.querySelector('.lightbox-scroll');
-      scrollArea.tabIndex = 0; scrollArea.setAttribute('aria-label', 'Скриншот; прокручуйте, щоб переглянути повністю');
+      scrollArea.tabIndex = 0; scrollArea.setAttribute('aria-label', 'Зображення; прокручуйте, щоб переглянути повністю');
       let current = 0;
       let opener;
       function show(index) {
