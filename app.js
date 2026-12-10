@@ -11,16 +11,15 @@
   const tags = values => `<div class="tags">${values.map(value => `<span>${esc(value)}</span>`).join('')}</div>`;
   const labels = { local: 'Локальне демо', dataset: 'Демонстраційні дані', research: 'Аналіз публічних даних' };
   const status = p => labels[p.status] || 'Статус уточнюється';
-  const avatarUrl = p => `assets/avatars/${encodeURIComponent(p.slug)}.webp`;
+  const avatarUrl = p => `assets/avatars/${encodeURIComponent(p.slug)}.svg`;
   const avatar = (p, loading = 'lazy') => `<img class="avatar-image" src="${avatarUrl(p)}"
-    width="437" height="437" alt="" loading="${loading}" decoding="async">`;
+    width="40" height="40" alt="" loading="${loading}" decoding="async">`;
   const image = (g, sizes, loading = 'lazy') => `
-    <img src="assets/${esc(g.key)}-1440.webp" srcset="assets/${esc(g.key)}-720.webp 720w, assets/${esc(g.key)}-1440.webp 1440w"
+    <img src="assets/${esc(g.key)}-1440.webp?v=studio-1" srcset="assets/${esc(g.key)}-720.webp?v=studio-1 720w, assets/${esc(g.key)}-1440.webp?v=studio-1 1440w"
       sizes="${sizes}" width="${Number(g.width)}" height="${Number(g.height)}" alt="${esc(g.alt)}" loading="${loading}" decoding="async">
     <span class="image-fallback" hidden>Зображення недоступне.</span>`;
   document.querySelectorAll('[data-display-name]').forEach(el => { el.textContent = name; });
   document.querySelectorAll('[data-location]').forEach(el => { el.textContent = profile.location || 'Україна · дистанційно'; });
-  document.querySelectorAll('[data-initial]').forEach(el => { el.textContent = name[0].toUpperCase(); });
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
   document.querySelectorAll('.identity').forEach(el => el.setAttribute('aria-label', `${name} — на головну`));
   document.querySelectorAll('[data-theme-select]').forEach(select => {
@@ -167,8 +166,8 @@
       caseContent.dataset.project = p.slug;
       const favicon = document.querySelector('link[rel="icon"]');
       favicon.href = avatarUrl(p);
-      favicon.type = 'image/webp';
-      metadata(`${p.title} — ${p.kind} | ${name}`, p.description, `assets/${gallery[0].key}-1440.webp`);
+      favicon.type = 'image/svg+xml';
+      metadata(`${p.title} — ${p.kind} | ${name}`, p.description, `assets/${gallery[0].key}-1440.webp?v=studio-1`);
       caseContent.innerHTML = `
         <a class="back-link" href="index.html#work">← Усі роботи</a>
         <section class="case-hero">
@@ -249,7 +248,7 @@
       function show(index) {
         current = (index + gallery.length) % gallery.length;
         const g = gallery[current]; galleryImage.hidden = false; scrollArea.querySelector('.image-fallback').hidden = true;
-        galleryImage.src = `assets/${g.key}-1440.webp`; galleryImage.alt = g.alt;
+        galleryImage.src = `assets/${g.key}-1440.webp?v=studio-1`; galleryImage.alt = g.alt;
         title.textContent = `${current + 1} / ${gallery.length} — ${g.caption}`;
         document.getElementById('gallery-status').textContent = title.textContent;
         scrollArea.scrollTop = 0; scrollArea.scrollLeft = 0;

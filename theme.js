@@ -8,7 +8,7 @@
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.themePreference = preference;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#171717' : '#d9e7e8';
+    if (meta) meta.content = theme === 'dark' ? '#191d20' : '#f4f1eb';
   }
 
   let saved;
