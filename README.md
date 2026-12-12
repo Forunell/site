@@ -1,12 +1,30 @@
-# Artem — portfolio
+# Artem · Research, data processing and automation
 
-A Ukrainian-language portfolio covering eight projects.
+[Open the portfolio](https://forunell.github.io/site/) · [Browse all eight projects](https://forunell.github.io/site/#work) · [Contact](https://forunell.github.io/site/#contact)
 
-- Web applications — FormaStore, DealPilot and BookNest.
-- Data and automation — FlowDesk Bot, DataForge and Excel Data Cleaning.
-- Research — B2B Supplier Research and Telegram Advertising Research.
+This Ukrainian-language portfolio brings together three independent research and spreadsheet cases and five demonstration applications. The research pages include downloadable workbooks, CSV files and PDF briefs. Each application page shows a local workflow and links to its source.
 
-The site uses static HTML, CSS and JavaScript. `projects.js` defines the catalog and the case pages. Research and data cases include their original reports and tables in `assets/`. Application cases describe local demo workflows and link to their source repositories.
+<a href="https://forunell.github.io/site/"><img src="assets/og-cover.png" width="720" alt="Artem’s portfolio home page with selected projects and links to research and software cases"></a>
+
+## Research and data
+
+- [Excel Data Cleaning](https://forunell.github.io/site/case.html?project=excel-data-cleaning) — inspect a synthetic catalogue, corrected values and rows flagged for review.
+- [B2B Supplier Research](https://forunell.github.io/site/case.html?project=b2b-supplier-research) — compare 20 packaging suppliers in Ukraine and Poland.
+- [Telegram Advertising Research](https://forunell.github.io/site/case.html?project=telegram-advertising-research) — review channel rates and a forecast with zero actual spend.
+
+## Demonstration applications
+
+- [DataForge](https://forunell.github.io/site/case.html?project=dataforge) — compare two price lists and export review files.
+- [FlowDesk Bot](https://forunell.github.io/site/case.html?project=flowdesk) — follow a service ticket from intake to resolution.
+- [FormaStore](https://forunell.github.io/site/case.html?project=formastore) — browse a store and simulate checkout.
+- [BookNest](https://forunell.github.io/site/case.html?project=booknest) — book and reschedule a barber appointment.
+- [DealPilot](https://forunell.github.io/site/case.html?project=dealpilot) — inspect a local CRM dashboard and sales pipeline.
+
+## Implementation and review
+
+The site uses HTML, CSS and JavaScript. [Project data](projects.js) supplies the catalogue and case pages. [Client code](app.js) handles filtering, galleries and navigation. The [assets directory](assets/) contains the screenshots and reports.
+
+To check the site locally, switch between the dark and light themes, filter the catalogue and open a case at desktop and phone widths. Check the gallery, repository link and any document downloads.
 
 ## Local preview
 
@@ -14,7 +32,7 @@ Run `python3 -m http.server 4170` from the repository root and open `http://loca
 
 ## GitHub Pages
 
-Serve the repository root from the publishing branch configured in Settings → Pages. Set `productionUrl` in `profile.js` to the final public site URL if canonical and social image URLs are needed.
+GitHub Pages serves the repository root from `main`. The optional `productionUrl` in `profile.js` controls canonical and social image URLs.
 
 ## Live statistics
 
